@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>scrolling img section 1</title>
+</head>
+
+<body>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			overflow-x: hidden;
+		}
+
+		:root {
+			/* --font-family-- */
+			--font-primary: "Poppins", sans-serif;
+
+			--qlix-scrolling-img-section-pt: 80px;
+			--qlix-scrolling-img-section-pb: 80px;
+			--qlix-scrolling-img-section-bg: transparent;
+
+			--qlix-scrolling-img-container-width: 1360px;
+			--qlix-scrolling-img-container-pl: 20px;
+			--qlix-scrolling-img-container-pr: 20px;
+
+			--qlix-scrolling-img-header-width: 700px;
+			--qlix-scrolling-img-header-mb: 24px;
+
+			--qlix-scrolling-img-header-title-fs: 36px;
+			--qlix-scrolling-img-header-title-fw: 600;
+			--qlix-scrolling-img-header-title-lh: 1.2;
+			--qlix-scrolling-img-header-title-color: #000000;
+
+			--qlix-scrolling-img-header-text-fs: 16px;
+			--qlix-scrolling-img-header-text-fw: 400;
+			--qlix-scrolling-img-header-text-lh: 1.4;
+			--qlix-scrolling-img-header-text-color: #000000;
+			--qlix-scrolling-img-header-text-mt: 12px;
+
+			--qlix-scrolling-img-content-item-gap: 10px;
+
+			--qlix-scrolling-img-wrap-bg: transparent;
+			--qlix-scrolling-img-wrap-pt: 0;
+			--qlix-scrolling-img-wrap-pb: 0;
+			--qlix-scrolling-img-wrap-shadow: none;
+
+			--qlix-img-scroll-speed: 40s;
+
+			--qlix-scrolling-img-w: 100%;
+			--qlix-scrolling-img-h: 400px;
+		}
+
+		@media only screen and (max-width: 992px) {
+			:root {
+				--qlix-scrolling-img-section-pt: 40px;
+				--qlix-scrolling-img-section-pb: 40px;
+			}
+		}
+
+		@media only screen and (max-width: 575px) {
+			:root {
+				--qlix-scrolling-img-section-pt: 24px;
+				--qlix-scrolling-img-section-pb: 24px;
+
+				--qlix-scrolling-img-container-pl: 16px;
+				--qlix-scrolling-img-container-pr: 16px;
+
+				--qlix-scrolling-img-header-mb: 20px;
+
+				--qlix-scrolling-img-header-title-fs: 24px;
+
+				--qlix-scrolling-img-header-text-fs: 14px;
+				--qlix-scrolling-img-header-text-lh: 20px;
+				--qlix-scrolling-img-header-text-mt: 8px;
+
+				--qlix-scrolling-img-h: 200px;
+
+			}
+		}
+
+		/* marque slider css start */
+		.qlix-scrolling-img-section {
+			padding-top: var(--qlix-scrolling-img-section-pt);
+			padding-bottom: var(--qlix-scrolling-img-section-pb);
+			background: var(--qlix-scrolling-img-section-bg);
+		}
+
+		.qlix-scrolling-img-container {
+			max-width: var(--qlix-scrolling-img-container-width);
+			margin-left: auto;
+			margin-right: auto;
+			padding-left: var(--qlix-scrolling-img-container-pl);
+			padding-right: var(--qlix-scrolling-img-container-pr);
+		}
+
+		.qlix-scrolling-img-header {
+			max-width: var(--qlix-scrolling-img-header-width);
+			margin-left: auto;
+			margin-right: auto;
+			margin-bottom: var(--qlix-scrolling-img-header-mb);
+			text-align: center;
+		}
+
+		.qlix-scrolling-img-header-title {
+			font-family: var(--font-primary);
+			font-size: var(--qlix-scrolling-img-header-title-fs);
+			font-weight: var(--qlix-scrolling-img-header-title-fw);
+			text-transform: capitalize;
+			line-height: var(--qlix-scrolling-img-header-title-lh);
+			color: var(--qlix-scrolling-img-header-title-color);
+		}
+
+		.qlix-scrolling-img-header-text {
+			font-family: var(--font-primary);
+			font-size: var(--qlix-scrolling-img-header-text-fs);
+			font-weight: var(--qlix-scrolling-img-header-text-fw);
+			line-height: var(--qlix-scrolling-img-header-text-lh);
+			margin-top: var(--qlix-scrolling-img-header-text-mt);
+			color: var(--qlix-scrolling-img-header-text-color);
+		}
+
+		.qlix-scrolling-img-slider {
+			display: flex;
+			overflow: hidden;
+			user-select: none;
+			gap: var(--qlix-scrolling-img-content-item-gap);
+		}
+
+		.qlix-scrolling-img-wrap {
+			background: var(--qlix-scrolling-img-wrap-bg);
+			padding-top: var(--qlix-scrolling-img-wrap-pt);
+			padding-bottom: var(--qlix-scrolling-img-wrap-pb);
+			box-shadow: var(--qlix-scrolling-img-wrap-shadow);
+		}
+
+		.qlix-scrolling-img-content {
+			flex-shrink: 0;
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			gap: var(--qlix-scrolling-img-content-item-gap);
+			min-width: 100%;
+			list-style-type: none;
+		}
+
+		.qlix-scrolling-img-content.normal {
+			animation: qlix_img_scroll_normal var(--qlix-img-scroll-speed) linear infinite;
+		}
+
+		@keyframes qlix_img_scroll_normal {
+			from {
+				transform: translateX(0);
+			}
+
+			to {
+				transform: translateX(calc(-100% - var(--qlix-scrolling-img-content-item-gap)));
+			}
+		}
+
+		.qlix-scrolling-img-content.reverse {
+			animation: qlix_img_scroll_reverse var(--qlix-img-scroll-speed) linear infinite;
+		}
+
+		@keyframes qlix_img_scroll_reverse {
+			from {
+				transform: translateX(-100%);
+			}
+
+			to {
+				transform: translateX(calc(0 - var(--qlix-scrolling-img-content-item-gap)));
+			}
+		}
+
+		.qlix-scrolling-img-content>* {
+			flex: 0 0 auto;
+			text-align: center;
+		}
+
+		.qlix-scrolling-img-hover-pause:hover .qlix-scrolling-img-content {
+			animation-play-state: paused;
+		}
+
+		.qlix-scrolling-img-content-item {
+			text-align: center;
+		}
+
+		.qlix-scrolling-img {
+			width: var(--qlix-scrolling-img-w);
+			height: var(--qlix-scrolling-img-h);
+			display: flex;
+			align-items: center;
+			justify-content: center
+		}
+
+		.qlix-scrolling-img img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		/* marque slider css end */
+	</style>
+	<section class="qlix-scrolling-img-section">
+		<div class="qlix-scrolling-img-container">
+			<div class="qlix-scrolling-img-header">
+				<h2 class="qlix-scrolling-img-header-title">image scroling</h2>
+			</div>
+		</div>
+		<div class="qlix-scrolling-img-wrap">
+			<!-- marque slider start -->
+			<div class="qlix-scrolling-img-slider qlix-scrolling-img-hover-pause">
+				<ul class="qlix-scrolling-img-content normal">
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+				</ul>
+				<ul class="qlix-scrolling-img-content normal">
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+				</ul>
+			</div>
+			<!-- marque slider end -->
+		</div>
+	</section>
+	<section class="qlix-scrolling-img-section">
+		<div class="qlix-scrolling-img-container">
+			<div class="qlix-scrolling-img-header">
+				<h2 class="qlix-scrolling-img-header-title">image scroling</h2>
+			</div>
+		</div>
+		<div class="qlix-scrolling-img-wrap">
+			<!-- marque slider start -->
+			<div class="qlix-scrolling-img-slider qlix-scrolling-img-hover-pause">
+				<ul class="qlix-scrolling-img-content reverse">
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+				</ul>
+				<ul class="qlix-scrolling-img-content reverse">
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 1" src="https://picsum.photos/400/700?random=1" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 2" src="https://picsum.photos/400/700?random=2" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 3" src="https://picsum.photos/400/700?random=3" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 4" src="https://picsum.photos/400/700?random=4" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 5" src="https://picsum.photos/400/700?random=5" />
+						</div>
+					</li>
+					<li class="qlix-scrolling-img-content-item">
+						<div class="qlix-scrolling-img">
+							<img alt="img 6" src="https://picsum.photos/400/700?random=6" />
+						</div>
+					</li>
+				</ul>
+			</div>
+			<!-- marque slider end -->
+		</div>
+	</section>
+</body>
+
+</html>
