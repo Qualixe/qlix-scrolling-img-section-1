@@ -59,6 +59,24 @@
 
 			--qlix-scrolling-img-w: 100%;
 			--qlix-scrolling-img-h: 400px;
+			--qlix-scrolling-img-radius: 12px;
+
+			--qlix-scrolling-img-glass-content-mw: 400px;
+			--qlix-scrolling-img-glass-content-mt: -50px;
+			--qlix-scrolling-img-glass-content-pt: 30px;
+			--qlix-scrolling-img-glass-content-pb: 30px;
+			--qlix-scrolling-img-glass-content-pl: 30px;
+			--qlix-scrolling-img-glass-content-pr: 30px;
+			--qlix-scrolling-img-glass-content-r: 10px;
+			--qlix-scrolling-img-glass-content-bg: rgb(0 0 0 / 30%);
+
+			--qlix-scrolling-img-glass-content-text-color: #ffffff;
+			--qlix-scrolling-img-glass-content-text-fs: 22px;
+			--qlix-scrolling-img-glass-content-text-fw: 300;
+			--qlix-scrolling-img-glass-content-text-lh: 30px;
+
+
+
 		}
 
 		@media only screen and (max-width: 992px) {
@@ -85,7 +103,17 @@
 				--qlix-scrolling-img-header-text-mt: 8px;
 
 				--qlix-scrolling-img-h: 200px;
+				--qlix-scrolling-img-radius: 8px;
 
+				--qlix-scrolling-img-glass-content-mw: 343px;
+				--qlix-scrolling-img-glass-content-mt: -30px;
+				--qlix-scrolling-img-glass-content-pt: 16px;
+				--qlix-scrolling-img-glass-content-pb: 16px;
+				--qlix-scrolling-img-glass-content-pl: 16px;
+				--qlix-scrolling-img-glass-content-pr: 16px;
+
+				--qlix-scrolling-img-glass-content-text-fs: 18px;
+				--qlix-scrolling-img-glass-content-text-lh: 24px;
 			}
 		}
 
@@ -200,13 +228,45 @@
 			height: var(--qlix-scrolling-img-h);
 			display: flex;
 			align-items: center;
-			justify-content: center
+			justify-content: center;
+			border-radius: var(--qlix-scrolling-img-radius);
+			overflow: hidden;
 		}
 
 		.qlix-scrolling-img img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
+			aspect-ratio: 3/4;
+		}
+
+		.qlix-scrolling-img-glass-content {
+			max-width: var(--qlix-scrolling-img-glass-content-mw);
+			margin-top: var(--qlix-scrolling-img-glass-content-mt);
+			padding: var(--qlix-scrolling-img-glass-content-pt) var(--qlix-scrolling-img-glass-content-pr) var(--qlix-scrolling-img-glass-content-pb) var(--qlix-scrolling-img-glass-content-pl);
+			margin-left: auto;
+			margin-right: auto;
+			transition: transform .35s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+			will-change: transform;
+			position: relative;
+			z-index: 3;
+			text-align: center;
+			border-radius: var(--qlix-scrolling-img-glass-content-r);
+			backdrop-filter: blur(3px);
+			will-change: filter;
+			background: var(--qlix-scrolling-img-glass-content-bg);
+		}
+
+		.qlix-scrolling-img-glass-content-text {
+			color: var(--qlix-scrolling-img-glass-content-text-color);
+			font-size: var(--qlix-scrolling-img-glass-content-text-fs);
+			font-weight: var(--qlix-scrolling-img-glass-content-text-fw);
+			line-height: var(--qlix-scrolling-img-glass-content-text-lh);
+			font-family: var(--font-primary);
+		}
+
+		.qlix-scrolling-img-glass-content:hover {
+			transform: scale(1.05);
 		}
 
 		/* marque slider css end */
@@ -214,7 +274,7 @@
 	<section class="qlix-scrolling-img-section">
 		<div class="qlix-scrolling-img-container">
 			<div class="qlix-scrolling-img-header">
-				<h2 class="qlix-scrolling-img-header-title">image scroling</h2>
+				<h2 class="qlix-scrolling-img-header-title">10.000+ Happy Customers</h2>
 			</div>
 		</div>
 		<div class="qlix-scrolling-img-wrap">
@@ -346,12 +406,16 @@
 				</ul>
 			</div>
 			<!-- marque slider end -->
+			<div class="qlix-scrolling-img-glass-content">
+				<p class="qlix-scrolling-img-glass-content-text">+12.000 people loves our natural wine</p>
+			</div>
 		</div>
 	</section>
+
 	<section class="qlix-scrolling-img-section">
 		<div class="qlix-scrolling-img-container">
 			<div class="qlix-scrolling-img-header">
-				<h2 class="qlix-scrolling-img-header-title">image scroling</h2>
+				<h2 class="qlix-scrolling-img-header-title">10.000+ Happy Customers</h2>
 			</div>
 		</div>
 		<div class="qlix-scrolling-img-wrap">
